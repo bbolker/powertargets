@@ -76,3 +76,8 @@ cpdir/
 *.blame
 manuscript.pdf
 manuscript_files/
+exact_fig.tex
+exact_fig.pdf
+exact_fig.png
+exact_fig.aux
+exact_fig.log

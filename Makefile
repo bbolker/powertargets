@@ -44,6 +44,19 @@ Ignore += moretargets.pdf moretargets_files/
 moretargets.html: moretargets.qmd powertargets_funs.Rout powertargets.bib
 	$(qr)
 
+## LLM-generated notes on the exact (bivariate noncentral t) calculation
+Ignore += exact_fig.tex exact_fig.pdf exact_fig.png exact_fig.aux exact_fig.log
+exact_calcs.html: exact_calcs.qmd exact_fig.png powertargets_funs.R powertargets_exact.R powertargets.bib harvard-cite-them-right.csl
+	$(qr)
+
+## figure via tikzDevice: R writes standalone TikZ, LaTeX makes the PDF
+exact_fig.tex: exact_fig.R powertargets_funs.R powertargets_exact.R
+	Rscript $<
+exact_fig.pdf: exact_fig.tex
+	pdflatex -interaction=batchmode $<
+exact_fig.png: exact_fig.pdf
+	pdftocairo -png -r 300 -singlefile $< exact_fig
+
 ## Manuscript
 ## Figures should be made by separate scripts that write both fig.pdf and fig.png;
 ## add them to MS_FIGS

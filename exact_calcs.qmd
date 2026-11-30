@@ -1,0 +1,118 @@
+---
+title: "Exact outcome probabilities via Owen's bivariate noncentral $t$"
+subtitle: "LLM-generated notes (Claude), checked against simulation"
+date: today
+bibliography: powertargets.bib
+csl: harvard-cite-them-right.csl
+link-citations: true
+format:
+  html:
+    embed-resources: true
+    code-fold: true
+    default-image-extension: png
+---
+
+::: {.callout-note}
+These notes were written by an LLM (Claude, Nov 2026) to document the calculation in
+[`powertargets_exact.R`](powertargets_exact.R). The numerical checks at the end are
+computed when the document is rendered.
+:::
+
+```{r setup, message = FALSE}
+source("powertargets_funs.R")
+source("powertargets_exact.R")
+set.seed(20261130)
+```
+
+## Setup
+
+For a two-sample, equal-variance $t$-test with $n$ observations per group, standard deviation $\sigma$ and true difference $\delta$:
+
+- the estimated difference is $D \sim N(\delta, \sigma_d^2)$, with $\sigma_d = \sigma\sqrt{2/n}$;
+- the estimated standard error is $W = \sigma_d \sqrt{V/\nu}$, with $V \sim \chi^2_\nu$, $\nu = 2(n-1)$, independent of $D$;
+- the confidence interval is $D \pm qW$, where $q$ is the $1-\alpha/2$ quantile of $t_\nu$. Write $\ell = D - qW$ and $u = D + qW$ for its endpoints, and $h = qW$ for its half-width.
+
+The outcome categories are defined by where $\ell$ and $u$ fall relative to the marks $-s$, $0$ and $s$, where $s$ is the SESOI. Since $\ell < u$, there are 10 possible cells.
+
+## Geometry
+
+@fig-geometry shows the outcomes in the plane of the estimate $D$ and the half-width $h$. The conditions $\ell = c$ and $u = c$ are the 45° lines $h = D - c$ (solid) and $h = c - D$ (dashed). Each mark $c$ therefore sends out a "V" of boundaries, and each outcome cell is a polygon. In endpoint coordinates $(\ell, u)$ every cell is a rectangle; the map $(\ell, u) \mapsto (D, h) = \bigl((\ell+u)/2, (u-\ell)/2\bigr)$ just rotates the picture by 45°. The probability of an outcome is the mass of the joint density of $(D, h)$ in its region. That density is a normal in $D$ times a scaled $\chi_\nu$ in $h$, with contours shown for $n = 17$, $\delta = 0.5$, $s = 1$.
+
+![Outcome regions in the plane of the estimate $D$ and the CI half-width $h = qW$, coloured by outcome category. Solid lines: $\ell = c$; dashed lines: $u = c$, for $c \in \{-s, 0, s\}$. Ellipse-like curves: contours of the joint density of $(D, h)$ enclosing 50%, 90% and 99% of the probability [($n = 17$,]{style="white-space: nowrap;"} $\delta = 0.5$, $s = 1$, 95% CI). The heavy outline marks the triangle $0 < \ell$, $u < s$.](exact_fig){#fig-geometry}
+
+## Events involving one endpoint: noncentral $t$
+
+A condition on one endpoint is a half-plane bounded by one of the 45° lines. Its probability is a noncentral $t$ CDF, because $(D - c)/W$ has a noncentral $t$ distribution with $\nu$ degrees of freedom and noncentrality $\lambda_c = (\delta - c)/\sigma_d$:
+
+$$
+P(\ell > c) = P\!\left(\frac{D-c}{W} > q\right) = 1 - F_{t'}(q;\, \nu, \lambda_c),
+\qquad
+P(u < c) = P\!\left(\frac{D-c}{W} < -q\right) = F_{t'}(-q;\, \nu, \lambda_c).
+$$
+
+The outermost cells are of this kind: "clearly large and positive" is $\ell > s$, and its mirror image is $u < -s$.
+
+## Events involving both endpoints: Owen's bivariate noncentral $t$
+
+Most cells constrain both endpoints. For example, "clearly positive and not large" is $0 < \ell$ and $u < s$: the triangle outlined in @fig-geometry. This is a joint event for the two variables
+$$
+T_1 = \frac{D - a}{W}, \qquad T_2 = \frac{D - b}{W},
+$$
+which share the denominator $W$ and have perfectly correlated numerators:
+$$
+G(a, b) = P(\ell > a,\ u < b) = P(T_1 > q,\ T_2 < -q).
+$$
+
+A triangle is the intersection of two half-planes, not a difference of them, so $G(a,b)$ is not a combination of univariate noncentral $t$ CDFs. It is the "special case of a bivariate noncentral $t$" treated by @owenSpecial1965. It is also the exact power of a two one-sided tests (TOST) equivalence test with margins $a$ and $b$ [@juliousSample2004].
+
+Conditioning on $W$ fixes the half-width $h$, and the event becomes $a + h < D < b - h$. That gives a one-dimensional integral over the finite range where the interval fits, $h < (b-a)/2$:
+$$
+G(a,b) = \int_0^{(b-a)/2} \Bigl[\Phi\!\Bigl(\tfrac{b - h - \delta}{\sigma_d}\Bigr) - \Phi\!\Bigl(\tfrac{a + h - \delta}{\sigma_d}\Bigr)\Bigr] f_h(h)\, dh,
+$$
+where $f_h$ is the density of $h = q\sigma_d\sqrt{V/\nu}$. For integer $\nu$, as here, Owen gave a finite recursive expression for this integral in terms of $\Phi$, the normal density and Owen's $T$ function. Owen's $T$ is a one-dimensional special function with fast, accurate series evaluations [@patefieldFastAccurateCalculation2000], so the result is as closed-form as `pt()` itself.
+
+## Assembling the cells
+
+With $G(a, \infty) = P(\ell > a)$, $G(-\infty, b) = P(u < b)$, $G(-\infty, \infty) = 1$ and $G(a, b) = 0$ for $a \ge b$, inclusion–exclusion gives every cell. For $\ell \in (a_1, a_2)$ and $u \in (b_1, b_2)$:
+$$
+P = G(a_1, b_2) - G(a_2, b_2) - G(a_1, b_1) + G(a_2, b_1).
+$$
+A full outcome table therefore needs six noncentral $t$ CDFs plus three joint probabilities, $G(-s, 0)$, $G(0, s)$ and $G(-s, s)$.
+
+## Implementation
+
+`joint_prob()` in `powertargets_exact.R` computes $G(a,b)$:
+
+- with `OwenQ::powen4(nu, q, -q, (delta - a)/sigma_d, (delta - b)/sigma_d)` [@laurentOwenQOwenQFunction2025], Owen's algorithm, when the OwenQ package is installed;
+- otherwise with `joint_prob_quad()`, which evaluates the integral above with `integrate()` after the substitution $x = F_{\chi^2_\nu}(V)$. The substitution keeps the integrand from being a narrow spike when $\nu$ is large.
+
+The two agree to about $10^{-11}$. `cellprob_exact()` returns the 10 cells, and `tabfun_exact()` pools mirror-image cells into the six outcome levels used in `powertargets.qmd`.
+
+`mvtnorm::pmvt()` with `type = "Kshirsagar"` and a correlation of 1 nominally computes the same probability. In practice it is inaccurate here, because the correlation matrix is singular: at $n = 17$ it was off by about 30%.
+
+## Checks
+
+```{r checks}
+n <- 17; delta <- 0.5
+exact <- tabfun_exact(n, delta)
+sim <- tabfun(n = n, delta = delta, nsim = 1e5)
+se <- sqrt(exact * (1 - exact) / 1e5)
+knitr::kable(data.frame(outcome = gsub("\n", " ", levs),
+                        exact = signif(exact, 4),
+                        simulated = as.numeric(sim),
+                        z = round((as.numeric(sim) - exact) / ifelse(se > 0, se, NA), 2)),
+             row.names = FALSE)
+```
+
+Probabilities sum to 1, and the total power (all outcomes with a clear sign) matches `power.t.test()`. The match needs `strict = TRUE`, because the outcome categories include significant results with the wrong sign.
+
+```{r power-check}
+c(sum = sum(exact),
+  power_exact = sum(exact[1:3]),
+  power_t_test = power.t.test(n = n, delta = delta, strict = TRUE)$power)
+```
+
+## References
+
+::: {#refs}
+:::

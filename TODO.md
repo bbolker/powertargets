@@ -1,7 +1,13 @@
 ## new
 
 * Look at power excluding wrong-sign outcomes
+    * now a sum over the signed cells from `cellprob_exact()` (no simulation needed); same distinction as `power.t.test(strict = FALSE)` vs `strict = TRUE`
 * JD: figure out what's up with `moretargets.qmd`
+* Exact calculations (`powertargets_exact.R`) make several items below cheap:
+    * equivalence/non-inferiority comparisons: the joint probability P(lwr > a, upr < b) *is* TOST equivalence power, and single-endpoint probabilities are non-inferiority/superiority power
+    * solving for n: a full outcome table takes < 1 ms, so `uniroot()` on (continuous) n, then round up, is practical
+    * Shiny app: fine/log-spaced n grids and smooth curves are nearly free; `app.R` (and `moretargets.qmd`) still use `tabfun()` simulations
+* LLM-generated description (with picture) of the exact, bivariate-noncentral-t calculation: `exact_calcs.qmd`
 
 ## Clarity categories
 
