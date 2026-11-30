@@ -157,6 +157,9 @@ pt(-lims, df = nu, ncp = sqrt(n/2) * delta/sd, lower.tail = TRUE) ## ~ 1e-6
 curve(dt(x, df = 5, ncp = 0), from = -5, to = 10)
 abline(v = qt(c(0.025, 0.975), df = 5), lty = 2)
 
+## FIXME: most of what's below is wrong/irrelevant/out of date, we need
+## a bivariate t (from OwenQ package), see powertargets_exact.R
+## Below this line is probably junk.
 calc_catpower <- function(n, delta=1, sd=1, s=1, conf.level = 0.95, debug = FALSE,
                           retval = c("catprops", "indprops")) {
     retval <- match.arg(retval)
