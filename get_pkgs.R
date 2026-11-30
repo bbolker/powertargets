@@ -9,6 +9,7 @@ pkgs <- c(
   , "OwenQ"        ## exact joint (TOST-type) probabilities; quadrature fallback without it
   , "remotes"
   , "shiny"        ## app.R
+  , "tikzDevice"   ## exact_fig.R (LaTeX figure for exact_calcs.qmd)
   , "tidyverse"
 )
 
