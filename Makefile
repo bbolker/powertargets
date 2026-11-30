@@ -30,13 +30,13 @@ shiny_powertargets:
 
 Ignore += powertargets.pdf powertargets_files/
 
-powertargets.pdf: powertargets.qmd powertargets_funs.Rout  powertargets.bib
+powertargets.pdf: powertargets.qmd powertargets_funs.Rout powertargets_exact.R powertargets.bib
 	quarto render $< -t pdf -o $@
 
 ## To make and stage the docs version, please use target below.
 ## This avoids automatic churn
 ## powertargets.html.docs: powertargets.qmd
-powertargets.html: powertargets.qmd powertargets_funs.Rout powertargets.bib
+powertargets.html: powertargets.qmd powertargets_funs.Rout powertargets_exact.R powertargets.bib
 	$(qr)
 
 ## Probably in progress, probably JD
