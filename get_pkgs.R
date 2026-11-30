@@ -5,6 +5,7 @@ options(repos = c(CRAN = "https://cloud.r-project.org"))
 pkgs <- c(
     "directlabels" ## direct labels on outcome plots (version check below)
   , "ggrepel"      ## labels on stacked outcome plots
+  , "mvtnorm"      ## pmvt() in powertargets.R
   , "OwenQ"        ## exact joint (TOST-type) probabilities; quadrature fallback without it
   , "remotes"
   , "shiny"        ## app.R
