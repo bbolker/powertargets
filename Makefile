@@ -44,6 +44,19 @@ Ignore += moretargets.pdf moretargets_files/
 moretargets.html: moretargets.qmd powertargets_funs.Rout powertargets.bib
 	$(qr)
 
+## Manuscript
+## Figures should be made by separate scripts that write both fig.pdf and fig.png;
+## add them to MS_FIGS
+Sources += harvard-cite-them-right.csl
+Ignore += manuscript.pdf manuscript_files/
+MS_FIGS =
+manuscript.pdf manuscript.html: manuscript.qmd powertargets.bib harvard-cite-them-right.csl $(MS_FIGS)
+
+manuscript.pdf: manuscript.qmd
+	quarto render $< --to pdf
+manuscript.html: manuscript.qmd
+	quarto render $< --to html
+
 ## wrapR is how you put old code into a pipeR pipeline; use sparingly
 powertargets_funs.Rout: powertargets_funs.R
 	$(wrapR)

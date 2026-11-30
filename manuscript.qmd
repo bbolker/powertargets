@@ -1,0 +1,29 @@
+---
+title: "Disaggregating statistical power"
+author: "Ben Bolker and Jonathan Dushoff"
+date: today
+bibliography: powertargets.bib
+csl: harvard-cite-them-right.csl
+link-citations: true
+format:
+  pdf:
+    number-sections: true
+    fig-cap: true
+    default-image-extension: pdf
+  html:
+    embed-resources: true
+    default-image-extension: png
+---
+
+# Introduction
+
+# Methods
+
+# Results
+
+# Discussion
+
+# References
+
+::: {#refs}
+:::
