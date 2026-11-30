@@ -19,7 +19,7 @@ source("powertargets_funs.R")
 source("powertargets_exact.R")
 ```
 
-Simulate a $t$-test-like comparison: what is the distribution of outcomes?
+Compute a $t$-test-like comparison based on the bivariate distribution from @owenSpecial1965: what is the distribution of outcomes?
 
 The relevant parameters:
 
@@ -96,7 +96,10 @@ pow1_sim <- sum(tt0[1:3])
 stopifnot(all.equal(pow1_sim,
                     power.t.test(delta = 1, sd = 1, n = n, strict = TRUE)$power,
                     tolerance = 1e-8))
-print(tt0)
+```
+
+```{r table-1,results = "asis"}
+knitr::kable(tt0)
 ```
 
 We confirm that we do get overall power, i.e. all outcomes with a clear sign, very close to the nominal value (`r round(pow1_sim, 3)`)
