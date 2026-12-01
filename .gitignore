@@ -17,6 +17,13 @@ powertargets.pdf
 powertargets_files/
 moretargets.pdf
 moretargets_files/
+exact_fig.tex
+exact_fig.pdf
+exact_fig.png
+exact_fig.aux
+exact_fig.log
+manuscript.pdf
+manuscript_files/
 makestuff
 *.checkfile
 dropstuff
@@ -74,10 +81,3 @@ cpdir/
 *.newfile
 *.newdiff
 *.blame
-manuscript.pdf
-manuscript_files/
-exact_fig.tex
-exact_fig.pdf
-exact_fig.png
-exact_fig.aux
-exact_fig.log
