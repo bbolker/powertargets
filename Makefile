@@ -50,7 +50,7 @@ exact_calcs.html: exact_calcs.qmd exact_fig.png powertargets_funs.R powertargets
 	$(qr)
 
 ## figure via tikzDevice: R writes standalone TikZ, LaTeX makes the PDF
-exact_fig.tex: exact_fig.R powertargets_funs.R powertargets_exact.R
+exact_fig.tex: exact_fig.R exact_fig_funs.R powertargets_funs.R powertargets_exact.R
 	Rscript $<
 exact_fig.pdf: exact_fig.tex
 	pdflatex -interaction=batchmode $<
