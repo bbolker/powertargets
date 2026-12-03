@@ -1,0 +1,49 @@
+---
+title: "Terms for the smallest effect size of interest (SESOI)"
+date: today
+format:
+  html:
+    embed-resources: true
+bibliography: powertargets.bib
+csl: harvard-cite-them-right.csl
+---
+
+LLM-assisted literature notes (Dec 2026): alternative names for the SESOI idea, with the earliest source found for each.
+
+- **Status** column:
+    - "read": checked in the primary source.
+    - "secondary": attribution taken from other papers or reviews.
+    - "open": first use not established.
+- @riesthuisWhen2025 (TQMP) is a systematic review of how SESOIs are chosen and justified for minimum-effect tests in psychology, and lists several of these synonyms in its introduction.
+- @ferreiraCritical2012 is a review of methods for setting the "smallest worthwhile effect" in low-back-pain trials. It notes that the estimates appear under many names (MCID, MID, minimum worthwhile reduction, minimum important change).
+
+| Term | Earliest source found | Field | Status |
+|---|---|---|---|
+| material significance (vs. statistical significance) | @hodgesTesting1954 | statistics | read: "what might be called 'material significance'"; tests departures larger than "a specified quantity chosen in the light of the material problem" |
+| indifference zone ($\delta^*$) | @bechhoferSingleSample1954 | ranking and selection | secondary: concept credited to Bechhofer; coinage of the phrase not confirmed |
+| equivalence margin/limits ($\delta$) | bioequivalence literature, 1970s–80s (Westlake 1972/1976; @schuirmannComparison1987) | pharmacokinetics, clinical trials | open |
+| range of equivalence; "minimal clinically worthwhile benefit" | @freedmanStopping1984 | Bayesian clinical trials | read in @spiegelhalterBayesian1994, which uses both terms and credits Freedman et al.; the 1984 paper itself not checked |
+| good-enough principle/value | @serlinRationality1985 | psychology | secondary (confirmed bibliographically) |
+| minimal clinically important difference (MCID) | @jaeschkeMeasurement1989 | health status measurement | secondary: Guyatt et al. used the concept in 1987 |
+| minimal important difference (MID) | Guyatt's group later dropped the "clinical" | patient-reported outcomes | open: date of the change not found |
+| practical significance | @kirkPractical1996 | psychology | secondary |
+| minimum-effect test (the test, not the threshold) | @murphyTesting1999 | psychology | secondary |
+| critical effect size / benchmark response | @slobDoseResponse2002; EFSA and US EPA guidance | toxicology | open |
+| smallest worthwhile change/effect | Hopkins (sport science, early 2000s); @ferreiraCritical2012 | sport science, physiotherapy | open |
+| substantial effect | @beaulieu-prevostConfidence2006 | psychology | secondary |
+| region of practical equivalence (ROPE) | Kruschke, c. 2011–2013; @kruschkeRejecting2018 | Bayesian psychology | open: exact first appearance not confirmed |
+| smallest effect size of interest (SESOI) | @lakensPerforming2014 | psychology | read: the phrase (not the acronym) appears in the 2014 paper. The acronym is in Lakens' 2017 blog post and @lakensEquivalence2018. Lakens says on X that he came up with it "during a long shower around 2013" |
+| minimally meaningful effect size (MMES) | @beribiskyExploring2019 | psychology | secondary |
+
+## Leads
+
+- Lakens on X about coining SESOI: <https://twitter.com/lakens/status/1397085992079839235>
+- Lakens' 2017 blog post: <http://daniellakens.blogspot.com/2017/05/how-power-analysis-implicitly-reveals.html>
+- Wikipedia, "Minimal important difference" (history of MCID → MID): <https://en.wikipedia.org/wiki/Minimal_important_difference>
+- Aronson, BMJ blog on MCID (suggests earlier uses exist): <https://blogs.bmj.com/bmj/2019/04/05/jeffrey-aronson-when-i-use-a-word-minimal-clinically-important-difference>
+- Hopkins, "Making inferences" slides (smallest worthwhile change): <https://statistics.sportsci.org/2006/Making_inferences.pdf>
+
+## References
+
+::: {#refs}
+:::

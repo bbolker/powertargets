@@ -49,6 +49,10 @@ Ignore += exact_fig.tex exact_fig.pdf exact_fig.png exact_fig.aux exact_fig.log
 exact_calcs.html: exact_calcs.qmd exact_fig.png powertargets_funs.R powertargets_exact.R powertargets.bib harvard-cite-them-right.csl
 	$(qr)
 
+## notes on alternative terms for the SESOI
+sesoi_terms.html: sesoi_terms.qmd powertargets.bib harvard-cite-them-right.csl
+	$(qr)
+
 ## figure via tikzDevice: R writes standalone TikZ, LaTeX makes the PDF
 exact_fig.tex: exact_fig.R exact_fig_funs.R powertargets_funs.R powertargets_exact.R
 	Rscript $<
